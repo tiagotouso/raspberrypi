@@ -1,0 +1,37 @@
+# Configurações otimizadas para Raspberry Pi 3 - Projeto Monitoramento
+# Este arquivo deve ser renomeado para 'config.txt' e colocado na partição BOOT do cartão SD.
+
+# --- Memória ---
+# O Raspberry Pi 3 tem 1GB de RAM. 
+# O EasyOCR usa muito processamento e RAM (PyTorch).
+# Alocamos o mínimo necessário para a GPU (OpenCV/Display) para sobrar RAM para o OCR.
+gpu_mem=128
+
+# --- Áudio e Interfaces ---
+dtparam=audio=on
+
+# --- Câmera e USB ---
+# Se usar a câmera oficial do Pi (flat cable), descomente a linha abaixo:
+# start_x=1
+# Aumenta a corrente disponível nas portas USB (importante para Webcam + GPS USB)
+max_usb_current=1
+
+# --- Performance / Overclock (Opcional - Requer dissipador) ---
+# Descomente para um pequeno ganho de performance no OCR
+# arm_freq=1300
+# over_voltage=2
+
+# --- Tela ---
+# Força saída HDMI mesmo se não detectar monitor no boot
+hdmi_force_hotplug=1
+# Configura para 1080p 60Hz (padrão seguro)
+hdmi_group=2
+hdmi_mode=82
+
+# --- Outros ---
+# Habilita UART se for usar GPS nos pinos GPIO (atualmente usa USB0)
+enable_uart=1
+
+[all]
+# Carrega módulos necessários
+dtoverlay=vc4-fkms-v3d

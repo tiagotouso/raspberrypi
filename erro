@@ -1,0 +1,19 @@
+tiago@raspberrypi:/media/tiago/USBDATA/raspberrypi $ uv sync
+Resolved 65 packages in 9ms
+error: Distribution `mediapipe==0.10.35 @ registry+https://pypi.org/simple` can't be installed because it doesn't have a source distribution or wheel for the current platform
+
+hint: You're on Linux (`manylinux_2_41_armv7l`), but `mediapipe` (v0.10.35) only has wheels for the following platforms: `manylinux_2_28_x86_64`, `macosx_11_0_arm64`, `win_amd64`, `win_arm64`; consider adding "sys_platform == 'linux' and platform_machine == 'armv7l'" to `tool.uv.required-environments` to ensure uv resolves to a version with compatible wheels
+
+
+
+
+tiago@raspberrypi:/media/tiago/USBDATA/raspberrypi $ ./start.sh 
+--- Iniciando Monitoramento (Raspberry Pi) ---
+  × No solution found when resolving dependencies for split (markers:
+  │ platform_machine == 'armv7l' and sys_platform == 'linux'):
+  ╰─▶ Because opencv-contrib-python==4.13.0.92 has no `platform_machine
+      == 'armv7l' and sys_platform == 'linux'`-compatible wheels and only
+      opencv-contrib-python<=4.13.0.92 is available, we can conclude that
+      opencv-contrib-python>=4.13.0.92 cannot be used.
+      And because your project depends on opencv-contrib-python>=4.13.0.92, we
+      can conclude that your project's requirements are unsatisfiable.
