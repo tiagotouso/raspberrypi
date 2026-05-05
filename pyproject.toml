@@ -5,5 +5,9 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "easyocr>=1.7.2",
+    "mediapipe>=0.10.35",
+    "opencv-contrib-python>=4.13.0.92",
+    "pandas>=3.0.2",
     "pyserial>=3.5",
 ]

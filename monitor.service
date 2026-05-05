@@ -1,0 +1,17 @@
+[Unit]
+Description=Serviço de Monitoramento de Veículos e Placas
+After=network.target
+
+[Service]
+# Ajuste o User para o seu usuário (ex: pi ou ubuntu)
+User=tiago
+# Ajuste para o caminho absoluto onde o projeto está instalado
+WorkingDirectory=/home/tiago/raspberrypi
+ExecStart=/home/tiago/raspberrypi/.venv/bin/python main.py
+Restart=always
+RestartSec=10
+StandardOutput=inherit
+StandardError=inherit
+
+[Install]
+WantedBy=multi-user.target
